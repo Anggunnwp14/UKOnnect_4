@@ -27,9 +27,6 @@ import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.*
 
-// ==========================================================
-// === DATA CLASS & ENUM ====================================
-// ==========================================================
 
 enum class AktivitasStatus { UPCOMING, COMPLETED, MISSED }
 
@@ -44,22 +41,15 @@ data class JadwalItem(
     val status: AktivitasStatus = AktivitasStatus.UPCOMING
 )
 
-// ==========================================================
-// === FUNGSI PEMBANTU ======================================
-// ==========================================================
-
 fun formatDateForJadwal(timestamp: Long): Pair<String, Int> {
     val date = Date(timestamp)
-    val localeId = Locale.forLanguageTag("in-ID") // ✅ pengganti yang tidak deprecated
+    val localeId = Locale.forLanguageTag("in-ID") 
     val dayFormat = SimpleDateFormat("EEE", localeId)
     val dayShort = dayFormat.format(date).uppercase(Locale.ROOT).replace(".", "")
     val dateFormat = SimpleDateFormat("d", Locale.ROOT)
     return Pair(dayShort, dateFormat.format(date).toIntOrNull() ?: 0)
 }
 
-// ==========================================================
-// === KOMPONEN UTAMA =======================================
-// ==========================================================
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AktivitasScreen() {
@@ -78,7 +68,7 @@ fun AktivitasScreen() {
 
     val sampleJadwal = remember { mutableStateListOf<JadwalItem>() }
 
-    // ✅ Loop pengecekan status otomatis
+    
     LaunchedEffect(Unit) {
         while (true) {
             delay(10000)
@@ -150,9 +140,7 @@ fun AktivitasScreen() {
         }
     }
 
-    // ==========================================================
-    // === DIALOG INPUT / EDIT JADWAL ===========================
-    // ==========================================================
+
     if (showDialog) {
         val isEditing = selectedJadwalIndex != null
         val calendarNow = Calendar.getInstance()
@@ -288,9 +276,6 @@ fun AktivitasScreen() {
     }
 }
 
-// ==========================================================
-// === LIST KONTEN ==========================================
-// ==========================================================
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AktivitasListContent(
@@ -318,7 +303,7 @@ fun AktivitasListContent(
         TabRow(
             selectedTabIndex,
             indicator = {
-                TabRowDefaults.SecondaryIndicator( // ✅ pengganti non-deprecated
+                TabRowDefaults.SecondaryIndicator( 
                     Modifier.tabIndicatorOffset(it[selectedTabIndex]),
                     color = orange
                 )
